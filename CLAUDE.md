@@ -18,7 +18,8 @@ file only adds what is specific to GryphonBags.
   small overrides in `Blizzard_UIPanels_Game/Camelot/ContainerFrame.lua`. Bag buttons:
   `Blizzard_MainMenuBarBagButtons/` (`Shared/`, `Camelot/`). The `Camelot` folders only exist on the
   `forever` branch, so a checkout of `live` does not show them.
-- `Core/Names.lua` is the one from GryphonMail, unchanged. `Modules/Characters.lua` is a reduced
+- `Core/Names.lua` is shared with the other addons (master `~/.claude/shared/Core/Names.lua`).
+  `Modules/Characters.lua` is a reduced
   copy of GryphonMail's (no mail targets, plus the gold of each character).
 
 ## Locales

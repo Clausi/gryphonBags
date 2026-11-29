@@ -3,7 +3,7 @@ local _, ns = ...
 -- Character names differ per client (see Compat.HasRealmNames):
 --   Forever: "First Surname" ("Tor Donnerstein"), unique per region, without a realm. Names from
 --            other APIs may still carry a "-Realm" suffix, which is ignored.
---   Others:  "Name-Realm" ("Tor-Gehennas"). The APIs leave out the realm for characters of the own
+--   Retail:  "Name-Realm" ("Tor-Gehennas"). The APIs leave out the realm for characters of the own
 --            realm, so names are compared with the own realm filled in.
 local Names = {}
 ns.Names = Names
@@ -40,7 +40,7 @@ function Names.Join(firstName, surname)
     return firstName
 end
 
--- Comparable form of a name: on Forever without realm suffix, on other clients always
+-- Comparable form of a name: on Forever without realm suffix, on Retail always
 -- "Name-Realm". Returns nil for secret or empty values.
 function Names.Normalize(name)
     if not IsUsableString(name) then
@@ -74,7 +74,7 @@ function Names.ToDisplay(name)
     return name
 end
 
--- "Tor Donnerstein" -> "Tor" on Forever, "Tor-Gehennas" -> "Tor" on other clients.
+-- "Tor Donnerstein" -> "Tor" on Forever, "Tor-Gehennas" -> "Tor" on Retail.
 function Names.GetFirstName(name)
     if HasRealmNames() then
         return name:match("^[^%-]+") or name
@@ -83,7 +83,7 @@ function Names.GetFirstName(name)
 end
 
 -- Full name of the logged-in character, or nil while it is not available. UnitName("player")
--- returns first name and surname on Forever, and the name without realm on other clients.
+-- returns first name and surname on Forever, and the name without realm on Retail.
 function Names.GetPlayerName()
     local firstName, surname = UnitName("player")
     if not IsUsableString(firstName) then
